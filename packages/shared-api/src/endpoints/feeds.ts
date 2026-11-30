@@ -12,7 +12,11 @@ export interface ListFeedsParams {
 }
 
 export class FeedsApi {
-	constructor(private readonly client: FetchClient) {}
+	private readonly client: FetchClient;
+
+	constructor(client: FetchClient) {
+		this.client = client;
+	}
 
 	async list(params: ListFeedsParams = {}): Promise<Feed[]> {
 		const cleanParams: Record<string, string> = {};

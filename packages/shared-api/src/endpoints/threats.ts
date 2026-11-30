@@ -18,7 +18,11 @@ export interface ThreatsResponse {
 }
 
 export class ThreatsApi {
-	constructor(private readonly client: FetchClient) {}
+	private readonly client: FetchClient;
+
+	constructor(client: FetchClient) {
+		this.client = client;
+	}
 
 	async list(params: ListThreatsParams = {}): Promise<ThreatsResponse> {
 		const cleanParams: Record<string, string> = {};

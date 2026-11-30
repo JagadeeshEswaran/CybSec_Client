@@ -13,137 +13,21 @@ import {
 	Database,
 	CalendarDays,
 	Tag,
+	Loader,
 } from "lucide-react";
 
 import "./App.css";
+import { adaptThreats, type LocalThreat } from "./adapters/threats";
+import { createApiClient } from "./api";
 
-type Severity = "Critical" | "High" | "Medium" | "Low";
-type ThreatStatus = "New" | "Under Investigation" | "Mitigated";
-
-interface Threat {
-	id: string;
-	title: string;
-	description: string;
-	category: string;
-	severity: Severity;
-	source: string;
-	updatedAt: string;
-	status: ThreatStatus;
-	affectedAssets: string[];
-	recommendedActions: string[];
-}
-
-const threats: Threat[] = [
-	{
-		id: "CVE-2026-10421",
-		title: "Remote Code Execution in Web Framework",
-		description:
-			"Illustrative vulnerability record describing a remote code execution risk in a web application framework. An attacker could potentially execute unauthorized commands on an affected server.",
-		category: "Vulnerability",
-		severity: "Critical",
-		source: "Sample Intelligence Feed",
-		updatedAt: "07 Nov 2026",
-		status: "Under Investigation",
-		affectedAssets: ["Web Applications", "Application Servers"],
-		recommendedActions: [
-			"Identify affected framework versions.",
-			"Review vendor security advisories.",
-			"Apply the relevant security update after validation.",
-		],
-	},
-	{
-		id: "THR-2026-0082",
-		title: "Ransomware Activity Targeting Enterprise Networks",
-		description:
-			"Illustrative ransomware intelligence describing suspicious activity targeting enterprise environments through exposed services and compromised credentials.",
-		category: "Ransomware",
-		severity: "Critical",
-		source: "Sample Intelligence Feed",
-		updatedAt: "06 Nov 2026",
-		status: "New",
-		affectedAssets: ["Enterprise Network", "File Servers"],
-		recommendedActions: [
-			"Review endpoint detection alerts.",
-			"Validate recent privileged account activity.",
-			"Check backup integrity and isolation.",
-		],
-	},
-	{
-		id: "THR-2026-0078",
-		title: "Credential Harvesting Through Phishing Campaign",
-		description:
-			"Illustrative phishing campaign targeting enterprise users through deceptive login pages and credential collection techniques.",
-		category: "Phishing",
-		severity: "High",
-		source: "Sample Intelligence Feed",
-		updatedAt: "05 Nov 2026",
-		status: "Under Investigation",
-		affectedAssets: ["Corporate Email", "User Accounts"],
-		recommendedActions: [
-			"Review suspicious email reports.",
-			"Block confirmed malicious domains.",
-			"Reset credentials for confirmed affected accounts.",
-		],
-	},
-	{
-		id: "CVE-2026-09114",
-		title: "Authentication Bypass in API Gateway",
-		description:
-			"Illustrative security issue involving a possible authentication bypass in an API gateway configuration.",
-		category: "Vulnerability",
-		severity: "High",
-		source: "Sample Intelligence Feed",
-		updatedAt: "04 Nov 2026",
-		status: "New",
-		affectedAssets: ["API Gateway", "Backend Services"],
-		recommendedActions: [
-			"Review gateway authentication policies.",
-			"Inspect access logs for anomalous requests.",
-			"Validate vendor remediation guidance.",
-		],
-	},
-	{
-		id: "THR-2026-0064",
-		title: "Suspicious PowerShell Execution Patterns",
-		description:
-			"Illustrative threat record involving unusual PowerShell execution patterns that may indicate malicious scripting activity.",
-		category: "Malware",
-		severity: "Medium",
-		source: "Sample Intelligence Feed",
-		updatedAt: "03 Nov 2026",
-		status: "Mitigated",
-		affectedAssets: ["Windows Endpoints"],
-		recommendedActions: [
-			"Review process execution logs.",
-			"Validate endpoint protection coverage.",
-		],
-	},
-	{
-		id: "THR-2026-0059",
-		title: "Suspicious DNS Tunnelling Behaviour",
-		description:
-			"Illustrative network intelligence describing unusual DNS request patterns that could indicate covert data communication.",
-		category: "Network",
-		severity: "Low",
-		source: "Sample Intelligence Feed",
-		updatedAt: "02 Nov 2026",
-		status: "New",
-		affectedAssets: ["DNS Infrastructure", "Network Perimeter"],
-		recommendedActions: [
-			"Review DNS query volume and patterns.",
-			"Investigate unusual outbound destinations.",
-		],
-	},
-];
-
-const severityClass = (severity: Severity) =>
+const severityClass = (severity: LocalThreat["severity"]) =>
 	`severity-${severity.toLowerCase()}`;
 
 function ThreatDrawer({
 	threat,
 	onClose,
 }: {
-	threat: Threat | null;
+	threat: LocalThreat | null;
 	onClose: () => void;
 }) {
 	useEffect(() => {
@@ -277,7 +161,30 @@ function App() {
 	const [categoryFilter, setCategoryFilter] = useState("All");
 	const [statusFilter, setStatusFilter] = useState("All");
 	const [sortOrder, setSortOrder] = useState<"newest" | "oldest">("newest");
-	const [selectedThreat, setSelectedThreat] = useState<Threat | null>(null);
+	const [selectedThreat, setSelectedThreat] = useState<LocalThreat | null>(null);
+	const [threats, setThreats] = useState<LocalThreat[]>([]);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState<string | null>(null);
+
+	// Fetch threats from the API
+	useEffect(() => {
+		const loadThreats = async () => {
+			try {
+				setLoading(true);
+				const api = createApiClient();
+				const response = await api.threats.list();
+				setThreats(adaptThreats(response.items));
+				setError(null);
+			} catch (err) {
+				console.error("Failed to load threats:", err);
+				setError("Failed to load threats. Check that the API is running.");
+			} finally {
+				setLoading(false);
+			}
+		};
+
+		loadThreats();
+	}, []);
 
 	const filteredThreats = useMemo(() => {
 		const query = search.trim().toLowerCase();
@@ -304,7 +211,7 @@ function App() {
 				);
 			})
 			.sort((a, b) => {
-				const comparison = a.updatedAt.localeCompare(b.updatedAt);
+				const comparison = a.updatedAtRaw.localeCompare(b.updatedAtRaw);
 				return sortOrder === "newest" ? -comparison : comparison;
 			});
 	}, [search, severityFilter, categoryFilter, statusFilter, sortOrder]);
@@ -322,20 +229,37 @@ function App() {
 
 	return (
 		<section className="catalog-page">
-			<div className="catalog-heading">
-				<div>
-					<div className="catalog-eyebrow">
-						<ShieldCheck size={14} />
-						THREAT INTELLIGENCE
+			{loading && (
+				<div className="catalog-loading-overlay">
+					<div className="catalog-loading-content">
+						<Loader size={24} />
+						<span>Loading threats...</span>
 					</div>
-					<h1>Threat Catalog</h1>
-					<p>Discover, review and investigate security intelligence.</p>
 				</div>
+			)}
 
-				<span className="catalog-sample-indicator">
-					<span /> Sample dataset
-				</span>
-			</div>
+			{error && (
+				<div className="catalog-error-alert" role="alert">
+					<X size={18} />
+					<span>{error}</span>
+				</div>
+			)}
+
+			<div className={loading || error ? "catalog-main-blurred" : ""}>
+				<div className="catalog-heading">
+					<div>
+						<div className="catalog-eyebrow">
+							<ShieldCheck size={14} />
+							THREAT INTELLIGENCE
+						</div>
+						<h1>Threat Catalog</h1>
+						<p>Discover, review and investigate security intelligence.</p>
+					</div>
+
+					<span className="catalog-api-indicator">
+						<span /> Connected to API
+					</span>
+				</div>
 
 			<div className="catalog-stats">
 				<button
@@ -553,7 +477,7 @@ function App() {
 
 				<div className="catalog-table-footer">
 					<span>Showing {filteredThreats.length} records</span>
-					<span>Demo data · Not connected to a live intelligence source</span>
+					<span>Data sourced from live API</span>
 				</div>
 			</section>
 
@@ -561,7 +485,8 @@ function App() {
 				threat={selectedThreat}
 				onClose={() => setSelectedThreat(null)}
 			/>
-		</section>
+		</div>
+	</section>
 	);
 }
 

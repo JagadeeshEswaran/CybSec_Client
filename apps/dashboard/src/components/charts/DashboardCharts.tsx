@@ -11,14 +11,10 @@ import {
 	YAxis,
 } from "recharts";
 
-import {
-	activityData,
-	severityData,
-	sourceHealthData,
-} from "../../data/dashboardData";
-
 import "./DashboardCharts.css";
 import { useMemo, useState } from "react";
+import type { SeverityDatum, SourceHealthDatum } from "../../adapters/metrics";
+import type { ActivityDatum } from "../../adapters/activity";
 
 const ChartHeader = ({
 	title,
@@ -39,13 +35,22 @@ const ChartHeader = ({
 interface ThreatSeverityChartProps {
 	selectedSeverity: string | null;
 	onSeveritySelect: (severity: string | null) => void;
+	data?: SeverityDatum[];
 }
+
+const defaultSeverityData: SeverityDatum[] = [
+	{ name: "Critical", value: 8, color: "#d64550" },
+	{ name: "High", value: 21, color: "#e8833a" },
+	{ name: "Medium", value: 34, color: "#e5b13a" },
+	{ name: "Low", value: 17, color: "#5277ea" },
+];
 
 export const ThreatSeverityChart = ({
 	selectedSeverity,
 	onSeveritySelect,
+	data = defaultSeverityData,
 }: ThreatSeverityChartProps) => {
-	const total = severityData.reduce((sum, item) => sum + item.value, 0);
+	const total = data.reduce((sum, item) => sum + item.value, 0);
 
 	return (
 		<article className="dashboard-panel chart-panel">
@@ -58,7 +63,7 @@ export const ThreatSeverityChart = ({
 				<ResponsiveContainer width="100%" height={230}>
 					<PieChart>
 						<Pie
-							data={severityData}
+							data={data}
 							dataKey="value"
 							nameKey="name"
 							cx="50%"
@@ -77,7 +82,7 @@ export const ThreatSeverityChart = ({
 								);
 							}}
 							style={{ cursor: "pointer" }}>
-							{severityData.map((entry) => (
+							{data.map((entry) => (
 								<Cell
 									key={entry.name}
 									fill={entry.color}
@@ -97,7 +102,7 @@ export const ThreatSeverityChart = ({
 				<div className="donut-center">
 					<strong>
 						{selectedSeverity
-							? severityData.find((item) => item.name === selectedSeverity)
+							? data.find((item) => item.name === selectedSeverity)
 									?.value
 							: total}
 					</strong>
@@ -106,7 +111,7 @@ export const ThreatSeverityChart = ({
 			</div>
 
 			<div className="chart-legend">
-				{severityData.map((item) => (
+				{data.map((item) => (
 					<button
 						type="button"
 						className={`legend-item ${
@@ -132,12 +137,48 @@ type TimeRange = 7 | 30 | 90;
 
 const timeRanges: TimeRange[] = [7, 30, 90];
 
-export const ThreatActivityChart = () => {
-	const [selectedRange, setSelectedRange] = useState<TimeRange>(7);
+const defaultActivityData: ActivityDatum[] = generateDefaultActivityData();
+
+function generateDefaultActivityData(): ActivityDatum[] {
+	const points: ActivityDatum[] = [];
+	let seed = 42;
+	const next = (min: number, max: number) => {
+		seed = (seed * 1103515245 + 12345) % 2147483648;
+		return min + (seed % (max - min + 1));
+	};
+	for (let i = 89; i >= 0; i--) {
+		const date = new Date(Date.UTC(2026, 10, 30));
+		date.setUTCDate(date.getUTCDate() - i);
+		const ingested = next(40, 90);
+		const processed = ingested - next(0, 15);
+		points.push({
+			date: date.toISOString().slice(0, 10),
+			ingested,
+			processed,
+		});
+	}
+	return points;
+}
+
+export interface ThreatActivityChartProps {
+	selectedRange?: TimeRange;
+	data?: ActivityDatum[];
+}
+
+const defaultSourceHealthData: SourceHealthDatum[] = [
+	{ name: "Healthy", value: 12, color: "#299b75" },
+	{ name: "Degraded", value: 3, color: "#e8833a" },
+];
+
+export const ThreatActivityChart = ({
+	selectedRange: initialRange = 7,
+	data = defaultActivityData,
+}: ThreatActivityChartProps) => {
+	const [selectedRange, setSelectedRange] = useState<TimeRange>(initialRange);
 
 	const filteredActivity = useMemo(() => {
-		return activityData.slice(-selectedRange);
-	}, [selectedRange]);
+		return data.slice(-selectedRange);
+	}, [selectedRange, data]);
 
 	const tickInterval = selectedRange === 7 ? 0 : selectedRange === 30 ? 4 : 14;
 
@@ -275,8 +316,12 @@ export const ThreatActivityChart = () => {
 	);
 };
 
-export const SourceHealthChart = () => {
-	const total = sourceHealthData.reduce((sum, item) => sum + item.value, 0);
+export const SourceHealthChart = ({
+	data = defaultSourceHealthData,
+}: {
+	data?: SourceHealthDatum[];
+} = {}) => {
+	const total = data.reduce((sum, item) => sum + item.value, 0);
 
 	return (
 		<article className="dashboard-panel chart-panel">
@@ -289,7 +334,7 @@ export const SourceHealthChart = () => {
 				<ResponsiveContainer width="100%" height={210}>
 					<PieChart>
 						<Pie
-							data={sourceHealthData}
+							data={data}
 							dataKey="value"
 							nameKey="name"
 							cx="50%"
@@ -298,7 +343,7 @@ export const SourceHealthChart = () => {
 							outerRadius={84}
 							paddingAngle={4}
 							stroke="none">
-							{sourceHealthData.map((entry) => (
+							{data.map((entry) => (
 								<Cell key={entry.name} fill={entry.color} />
 							))}
 						</Pie>
@@ -323,7 +368,7 @@ export const SourceHealthChart = () => {
 			</div>
 
 			<div className="chart-legend">
-				{sourceHealthData.map((item) => (
+				{data.map((item) => (
 					<div className="legend-item" key={item.name}>
 						<span className="legend-dot" style={{ background: item.color }} />
 						<span>{item.name}</span>

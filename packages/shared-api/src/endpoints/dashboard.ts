@@ -18,10 +18,20 @@ export interface ThreatMetricsByStatus {
 export interface DashboardMetrics {
 	threatsBySeverity: ThreatMetricsBySeverity;
 	threatsByStatus: ThreatMetricsByStatus;
+	/** Count of tracked CVE-style vulnerabilities */
+	trackedCves: number;
+	/** Count of active intelligence feeds */
+	activeFeeds: number;
+	/** Total count of configured feeds */
+	totalFeeds: number;
 }
 
 export class DashboardApi {
-	constructor(private readonly client: FetchClient) {}
+	private readonly client: FetchClient;
+
+	constructor(client: FetchClient) {
+		this.client = client;
+	}
 
 	async getMetrics(): Promise<DashboardMetrics> {
 		return this.client.get<DashboardMetrics>("/dashboard/metrics");

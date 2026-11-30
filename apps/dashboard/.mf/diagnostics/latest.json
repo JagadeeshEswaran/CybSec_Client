@@ -1,10 +1,10 @@
 {
   "latestErrorEvent": {
     "code": "TYPE-001",
-    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"\\\"C:\\\\\\\\Users\\\\\\\\home_server\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Author Software\\\\\\\\nvm\\\\\\\\installs\\\\\\\\v22.23.5\\\\\\\\node.exe\\\" C:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project C:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\apps\\\\dashboard\\\\node_modules\\\\.federation\\\\tsconfig.c36ed8f328aac59b52bc59780a897c5d.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"\\\"C:\\\\\\\\Users\\\\\\\\home_server\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Author Software\\\\\\\\nvm\\\\\\\\installs\\\\\\\\v22.23.5\\\\\\\\node.exe\\\" C:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project C:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\apps\\\\dashboard\\\\node_modules\\\\.federation\\\\tsconfig.0005f2f2f064f1feceab3ca9272f4ca9.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
     "args": {
-      "cmd": "\"C:\\\\Users\\\\home_server\\\\AppData\\\\Local\\\\Author Software\\\\nvm\\\\installs\\\\v22.23.5\\\\node.exe\" C:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\node_modules\\typescript\\bin\\tsc --project C:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\apps\\dashboard\\node_modules\\.federation\\tsconfig.c36ed8f328aac59b52bc59780a897c5d.json"
+      "cmd": "\"C:\\\\Users\\\\home_server\\\\AppData\\\\Local\\\\Author Software\\\\nvm\\\\installs\\\\v22.23.5\\\\node.exe\" C:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\node_modules\\typescript\\bin\\tsc --project C:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\apps\\dashboard\\node_modules\\.federation\\tsconfig.0005f2f2f064f1feceab3ca9272f4ca9.json"
     },
-    "timestamp": 1796029064140
+    "timestamp": 1796057277526
   }
 }

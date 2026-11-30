@@ -7,7 +7,11 @@ export interface ListVulnerabilitiesParams {
 }
 
 export class VulnerabilitiesApi {
-	constructor(private readonly client: FetchClient) {}
+	private readonly client: FetchClient;
+
+	constructor(client: FetchClient) {
+		this.client = client;
+	}
 
 	async list(params: ListVulnerabilitiesParams = {}): Promise<Vulnerability[]> {
 		const cleanParams: Record<string, string> = {};

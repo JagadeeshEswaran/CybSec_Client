@@ -7,6 +7,9 @@ function makeMetrics(overrides: Partial<DashboardMetrics> = {}): DashboardMetric
 	return {
 		threatsBySeverity: { critical: 3, high: 12, medium: 28, low: 15, info: 8 },
 		threatsByStatus: { active: 15, patched: 12, mitigated: 8, "under-investigation": 3 },
+		trackedCves: 27,
+		activeFeeds: 4,
+		totalFeeds: 6,
 		...overrides,
 	};
 }

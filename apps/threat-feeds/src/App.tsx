@@ -17,136 +17,12 @@ import {
 	RefreshCw,
 	Layers3,
 	Server,
+	Loader,
 } from "lucide-react";
 
 import "./App.css";
-
-type FeedStatus = "Healthy" | "Degraded" | "Paused";
-type FeedType = "TAXII" | "RSS" | "API" | "STIX";
-
-interface ThreatFeed {
-	id: string;
-	name: string;
-	description: string;
-	provider: string;
-	type: FeedType;
-	status: FeedStatus;
-	endpoint: string;
-	lastSync: string;
-	nextSync: string;
-	recordsToday: number;
-	totalRecords: number;
-	syncFrequency: string;
-	coverage: string[];
-	healthMessage: string;
-}
-
-const initialFeeds: ThreatFeed[] = [
-	{
-		id: "FEED-001",
-		name: "CISA Known Exploited Vulnerabilities",
-		description:
-			"A catalog of vulnerabilities that have been exploited in the wild, maintained by the Cybersecurity and Infrastructure Security Agency.",
-		provider: "CISA",
-		type: "API",
-		status: "Healthy",
-		endpoint: "https://example.invalid/cisa/kev",
-		lastSync: "07 Nov 2026, 09:42",
-		nextSync: "07 Nov 2026, 10:00",
-		recordsToday: 124,
-		totalRecords: 2840,
-		syncFrequency: "Every 15 minutes",
-		coverage: ["Known exploited vulnerabilities", "CVE intelligence"],
-		healthMessage: "Last synchronization completed successfully.",
-	},
-	{
-		id: "FEED-002",
-		name: "AlienVault Open Threat Exchange",
-		description:
-			"Community-driven threat intelligence sharing, including indicators of compromise and threat pulses.",
-		provider: "OTX",
-		type: "API",
-		status: "Healthy",
-		endpoint: "https://example.invalid/otx",
-		lastSync: "07 Nov 2026, 09:35",
-		nextSync: "07 Nov 2026, 10:05",
-		recordsToday: 86,
-		totalRecords: 5120,
-		syncFrequency: "Every 30 minutes",
-		coverage: ["Indicators of compromise", "Malware", "Threat pulses"],
-		healthMessage: "Connection and ingestion are operating normally.",
-	},
-	{
-		id: "FEED-003",
-		name: "MITRE ATT&CK Knowledge Base",
-		description:
-			"Structured knowledge base of adversary tactics, techniques and procedures used in real-world attacks.",
-		provider: "MITRE",
-		type: "STIX",
-		status: "Healthy",
-		endpoint: "https://example.invalid/mitre/attack",
-		lastSync: "07 Nov 2026, 08:55",
-		nextSync: "07 Nov 2026, 12:00",
-		recordsToday: 42,
-		totalRecords: 1860,
-		syncFrequency: "Every 4 hours",
-		coverage: ["Tactics", "Techniques", "Procedures"],
-		healthMessage: "Last synchronization completed successfully.",
-	},
-	{
-		id: "FEED-004",
-		name: "National Vulnerability Database",
-		description:
-			"Structured vulnerability information, including CVE references, severity and affected product details.",
-		provider: "NIST NVD",
-		type: "API",
-		status: "Degraded",
-		endpoint: "https://example.invalid/nvd",
-		lastSync: "07 Nov 2026, 07:20",
-		nextSync: "Pending retry",
-		recordsToday: 18,
-		totalRecords: 7340,
-		syncFrequency: "Every 30 minutes",
-		coverage: ["CVE records", "CVSS scoring", "Affected products"],
-		healthMessage:
-			"Synchronization latency is above the configured threshold. A retry is pending.",
-	},
-	{
-		id: "FEED-005",
-		name: "Threat Research RSS",
-		description:
-			"An illustrative RSS source for security research articles, vulnerability disclosures and threat advisories.",
-		provider: "Research Desk",
-		type: "RSS",
-		status: "Degraded",
-		endpoint: "https://example.invalid/research/rss",
-		lastSync: "06 Nov 2026, 22:15",
-		nextSync: "Pending retry",
-		recordsToday: 7,
-		totalRecords: 920,
-		syncFrequency: "Every 1 hour",
-		coverage: ["Security advisories", "Research publications"],
-		healthMessage:
-			"The last polling attempt did not complete. The source requires attention.",
-	},
-	{
-		id: "FEED-006",
-		name: "Internal Intelligence Collection",
-		description:
-			"Illustrative internal source for curated intelligence records submitted by analysts.",
-		provider: "Internal",
-		type: "TAXII",
-		status: "Paused",
-		endpoint: "https://example.invalid/internal/taxii",
-		lastSync: "05 Nov 2026, 16:40",
-		nextSync: "Paused",
-		recordsToday: 0,
-		totalRecords: 640,
-		syncFrequency: "Every 1 hour",
-		coverage: ["Analyst submissions", "Internal indicators"],
-		healthMessage: "Ingestion has been manually paused in this sample dataset.",
-	},
-];
+import { adaptFeeds, type ThreatFeed, type FeedStatus, type FeedType } from "./adapters/feeds";
+import { createApiClient } from "./api";
 
 const statusClass = (status: FeedStatus) =>
 	`feed-status-${status.toLowerCase()}`;
@@ -318,12 +194,34 @@ function FeedDrawer({
 }
 
 function App() {
-	const [feeds] = useState(initialFeeds);
+	const [feeds, setFeeds] = useState<ThreatFeed[]>([]);
 	const [search, setSearch] = useState("");
-	const [statusFilter, setStatusFilter] = useState("All");
-	const [typeFilter, setTypeFilter] = useState("All");
+	const [statusFilter, setStatusFilter] = useState<FeedStatus | "All">("All");
+	const [typeFilter, setTypeFilter] = useState<FeedType | "All">("All");
 	const [sortOrder, setSortOrder] = useState<"name" | "records">("name");
 	const [selectedFeed, setSelectedFeed] = useState<ThreatFeed | null>(null);
+	const [loading, setLoading] = useState(true);
+	const [error, setError] = useState<string | null>(null);
+
+	// Fetch feeds from the API
+	useEffect(() => {
+		const loadFeeds = async () => {
+			try {
+				setLoading(true);
+				const api = createApiClient();
+				const response = await api.feeds.list();
+				setFeeds(adaptFeeds(response));
+				setError(null);
+			} catch (err) {
+				console.error("Failed to load feeds:", err);
+				setError("Failed to load feeds. Check that the API is running.");
+			} finally {
+				setLoading(false);
+			}
+		};
+
+		loadFeeds();
+	}, []);
 
 	const filteredFeeds = useMemo(() => {
 		const query = search.trim().toLowerCase();
@@ -371,23 +269,39 @@ function App() {
 
 	return (
 		<section className="feeds-page">
-			<div className="feeds-heading">
-				<div>
-					<div className="feeds-eyebrow">
-						<Radio size={14} />
-						INTELLIGENCE PIPELINE
+			{loading && (
+				<div className="feeds-loading-overlay">
+					<div className="feeds-loading-content">
+						<Loader size={24} />
+						<span>Loading feeds...</span>
 					</div>
-					<h1>Threat Feeds</h1>
-					<p>
-						Monitor intelligence sources, ingestion activity and feed health.
-					</p>
 				</div>
+			)}
 
-				<span className="feeds-sample-indicator">
-					<span />
-					Sample dataset
-				</span>
-			</div>
+			{error && (
+				<div className="feeds-error-alert" role="alert">
+					<X size={18} />
+					<span>{error}</span>
+				</div>
+			)}
+
+			<div className={loading || error ? "feeds-main-blurred" : ""}>
+				<div className="feeds-heading">
+					<div>
+						<div className="feeds-eyebrow">
+							<Radio size={14} />
+							INTELLIGENCE PIPELINE
+						</div>
+						<h1>Threat Feeds</h1>
+						<p>
+							Monitor intelligence sources, ingestion activity and feed health.
+						</p>
+					</div>
+
+					<span className="feeds-api-indicator">
+						<span /> Connected to API
+					</span>
+				</div>
 
 			<div className="feeds-stats">
 				<button
@@ -493,7 +407,7 @@ function App() {
 						<Filter size={14} />
 						<select
 							value={statusFilter}
-							onChange={(event) => setStatusFilter(event.target.value)}
+							onChange={(event) => setStatusFilter(event.target.value as "All" | FeedStatus)}
 							aria-label="Filter by feed health">
 							<option value="All">All health states</option>
 							<option value="Healthy">Healthy</option>
@@ -505,7 +419,7 @@ function App() {
 					<label className="feeds-filter">
 						<select
 							value={typeFilter}
-							onChange={(event) => setTypeFilter(event.target.value)}
+							onChange={(event) => setTypeFilter(event.target.value as "All" | FeedType)}
 							aria-label="Filter by feed type">
 							<option value="All">All feed types</option>
 							<option value="API">API</option>
@@ -611,12 +525,13 @@ function App() {
 
 				<div className="feeds-table-footer">
 					<span>Showing {filteredFeeds.length} sources</span>
-					<span>Demo data · No live feed connections</span>
+					<span>Data sourced from live API</span>
 				</div>
 			</section>
 
 			<FeedDrawer feed={selectedFeed} onClose={closeDrawer} />
-		</section>
+		</div>
+	</section>
 	);
 }
 

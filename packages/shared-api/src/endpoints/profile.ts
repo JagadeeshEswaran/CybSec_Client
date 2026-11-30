@@ -2,7 +2,11 @@ import { ApiRequestError, FetchClient } from "../fetchClient";
 import type { UserProfile, ProfileUpdate } from "@cybsec/contracts";
 
 export class ProfileApi {
-	constructor(private readonly client: FetchClient) {}
+	private readonly client: FetchClient;
+
+	constructor(client: FetchClient) {
+		this.client = client;
+	}
 
 	async get(): Promise<UserProfile | null> {
 		try {

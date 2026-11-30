@@ -1,10 +1,10 @@
 {
   "latestErrorEvent": {
     "code": "TYPE-001",
-    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"C:\\\\nvm4w\\\\nodejs\\\\node.exe D:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project D:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\apps\\\\threat-catalog\\\\node_modules\\\\.federation\\\\tsconfig.49ee559802b51a8b8066c1d8210b31e7.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"\\\"C:\\\\\\\\Users\\\\\\\\home_server\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Author Software\\\\\\\\nvm\\\\\\\\installs\\\\\\\\v22.23.5\\\\\\\\node.exe\\\" C:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project C:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\apps\\\\threat-catalog\\\\node_modules\\\\.federation\\\\tsconfig.ebd90f4527bcd9a89c78f23df1004163.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
     "args": {
-      "cmd": "C:\\nvm4w\\nodejs\\node.exe D:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\node_modules\\typescript\\bin\\tsc --project D:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\apps\\threat-catalog\\node_modules\\.federation\\tsconfig.49ee559802b51a8b8066c1d8210b31e7.json"
+      "cmd": "\"C:\\\\Users\\\\home_server\\\\AppData\\\\Local\\\\Author Software\\\\nvm\\\\installs\\\\v22.23.5\\\\node.exe\" C:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\node_modules\\typescript\\bin\\tsc --project C:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\apps\\threat-catalog\\node_modules\\.federation\\tsconfig.ebd90f4527bcd9a89c78f23df1004163.json"
     },
-    "timestamp": 1794075048145
+    "timestamp": 1796029090591
   }
 }

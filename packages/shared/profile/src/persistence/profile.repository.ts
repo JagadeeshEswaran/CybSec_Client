@@ -1,4 +1,4 @@
-import type { UserProfile } from "../types/profile.types";
+import type { UserProfile } from "@cybsec/contracts";
 
 export interface ProfileRepository {
 	/**

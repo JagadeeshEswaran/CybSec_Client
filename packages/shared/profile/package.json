@@ -10,7 +10,7 @@
 		}
 	},
 	"dependencies": {
-		"@cybsec/contracts": "1.0.0"
+		"@cybsec/contracts": "workspace:*"
 	},
 	"peerDependencies": {
 		"react": "^19.0.0",

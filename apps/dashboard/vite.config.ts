@@ -1,5 +1,6 @@
 import { federation } from "@module-federation/vite";
 import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -25,6 +26,12 @@ export default defineConfig({
 	],
 
 	base: "/",
+	resolve: {
+		alias: {
+			"@cybsec/shared-api": fileURLToPath(new URL("../../packages/shared-api/src/index.ts", import.meta.url)),
+			"@cybsec/contracts": fileURLToPath(new URL("../../packages/contracts/src/index.ts", import.meta.url)),
+		},
+	},
 	server: {
 		port: 3000,
 		strictPort: true,

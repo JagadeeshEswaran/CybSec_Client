@@ -1,0 +1,13 @@
+packages:
+  - apps/host
+  - apps/dashboard
+  - apps/threat-feeds
+  - apps/threat-catalog
+  - apps/vulnerability-tracker
+  - packages/shared/profile
+  - packages/contracts
+  - packages/shared-ui
+  - packages/shared-api
+nodeLinker: hoisted
+overrides:
+  '@cybsec/shared-api': link:packages/shared-api

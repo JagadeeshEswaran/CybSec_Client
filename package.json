@@ -30,7 +30,10 @@
 	},
 	"devDependencies": {
 		"concurrently": "^9.0.0",
-		"vitest": "^4.1.5",
-		"jsdom": "^25.0.0"
+		"jsdom": "^25.0.0",
+		"vitest": "^4.1.5"
+	},
+	"dependencies": {
+		"@cybsec/shared-api": "link:packages/shared-api"
 	}
 }

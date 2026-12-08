@@ -1,10 +1,10 @@
 {
   "latestErrorEvent": {
     "code": "TYPE-001",
-    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"\\\"C:\\\\\\\\Users\\\\\\\\home_server\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Author Software\\\\\\\\nvm\\\\\\\\installs\\\\\\\\v22.23.5\\\\\\\\node.exe\\\" C:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project C:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\apps\\\\dashboard\\\\node_modules\\\\.federation\\\\tsconfig.0005f2f2f064f1feceab3ca9272f4ca9.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"C:\\\\nvm4w\\\\nodejs\\\\node.exe Z:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project Z:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\apps\\\\dashboard\\\\node_modules\\\\.federation\\\\tsconfig.351f50629c3a6851ba6ae187dc33aa3c.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
     "args": {
-      "cmd": "\"C:\\\\Users\\\\home_server\\\\AppData\\\\Local\\\\Author Software\\\\nvm\\\\installs\\\\v22.23.5\\\\node.exe\" C:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\node_modules\\typescript\\bin\\tsc --project C:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\apps\\dashboard\\node_modules\\.federation\\tsconfig.0005f2f2f064f1feceab3ca9272f4ca9.json"
+      "cmd": "C:\\nvm4w\\nodejs\\node.exe Z:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\node_modules\\typescript\\bin\\tsc --project Z:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\apps\\dashboard\\node_modules\\.federation\\tsconfig.351f50629c3a6851ba6ae187dc33aa3c.json"
     },
-    "timestamp": 1796057277526
+    "timestamp": 1796751711530
   }
 }

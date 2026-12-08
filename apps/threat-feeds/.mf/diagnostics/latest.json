@@ -1,10 +1,10 @@
 {
   "latestErrorEvent": {
     "code": "TYPE-001",
-    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"\\\"C:\\\\\\\\Users\\\\\\\\home_server\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Author Software\\\\\\\\nvm\\\\\\\\installs\\\\\\\\v22.23.5\\\\\\\\node.exe\\\" C:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project C:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\apps\\\\threat-feeds\\\\node_modules\\\\.federation\\\\tsconfig.a28689d71b9a18abfb4b6a08b9e30938.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"C:\\\\nvm4w\\\\nodejs\\\\node.exe Z:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\node_modules\\\\typescript\\\\bin\\\\tsc --project Z:\\\\ProIT_Bridge\\\\020_AgenticAI\\\\APP_ThreatView\\\\client\\\\apps\\\\threat-feeds\\\\node_modules\\\\.federation\\\\tsconfig.5a9fcadfa831e9ab367bec195336c5c7.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
     "args": {
-      "cmd": "\"C:\\\\Users\\\\home_server\\\\AppData\\\\Local\\\\Author Software\\\\nvm\\\\installs\\\\v22.23.5\\\\node.exe\" C:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\node_modules\\typescript\\bin\\tsc --project C:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\apps\\threat-feeds\\node_modules\\.federation\\tsconfig.a28689d71b9a18abfb4b6a08b9e30938.json"
+      "cmd": "C:\\nvm4w\\nodejs\\node.exe Z:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\node_modules\\typescript\\bin\\tsc --project Z:\\ProIT_Bridge\\020_AgenticAI\\APP_ThreatView\\client\\apps\\threat-feeds\\node_modules\\.federation\\tsconfig.5a9fcadfa831e9ab367bec195336c5c7.json"
     },
-    "timestamp": 1796057288125
+    "timestamp": 1796751711611
   }
 }

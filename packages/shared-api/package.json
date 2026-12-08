@@ -10,6 +10,6 @@
 		}
 	},
 	"dependencies": {
-		"@cybsec/contracts": "1.0.0"
+		"@cybsec/contracts": "file:../contracts"
 	}
 }
